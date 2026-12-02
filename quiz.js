@@ -1,4 +1,3 @@
-// Array storing all quiz questions and their correct answers
 const quizQuestions = [
   {
     question: "What is the capital of India?",
@@ -42,13 +41,10 @@ const quizQuestions = [
   },
 ];
 
-// Main function to run the quiz game
 function runQuiz() {
-  // Initialize the player's score to zero
   let score = 0;
   let totalQuestions = quizQuestions.length;
 
-  // Show welcome message
   alert(
     "Welcome to Prompt Quizzer!\n\n" +
       "You will be asked " +
@@ -57,11 +53,9 @@ function runQuiz() {
       "Type your answer in the prompt box and click OK.",
   );
 
-  // Loop through each question one by one
   for (let i = 0; i < totalQuestions; i++) {
     let currentQuestion = quizQuestions[i];
 
-    // Ask the question using prompt() and show the question number
     let userAnswer = prompt(
       "Question " +
         (i + 1) +
@@ -71,17 +65,14 @@ function runQuiz() {
         currentQuestion.question,
     );
 
-    // Check if the user clicked the Cancel button (prompt returns null)
     if (userAnswer === null) {
       alert(
         "Question skipped! The correct answer is: " + currentQuestion.answer,
       );
     } else {
-      // Normalize both the user's answer and the correct answer
       let normalizedUserAnswer = userAnswer.toLowerCase().trim();
       let normalizedCorrectAnswer = currentQuestion.answer.toLowerCase().trim();
 
-      // Check for empty input or compare the answers
       if (normalizedUserAnswer === "") {
         alert(
           "No answer entered! The correct answer is: " + currentQuestion.answer,
@@ -95,10 +86,8 @@ function runQuiz() {
     }
   }
 
-  // Calculate percentage score
   let percentage = Math.round((score / totalQuestions) * 100);
 
-  // Decide performance message based on percentage
   let performanceMessage = "";
   if (percentage === 100) {
     performanceMessage = "Excellent!";
@@ -110,7 +99,6 @@ function runQuiz() {
     performanceMessage = "Keep Practicing!";
   }
 
-  // Build and display the final result message
   let finalResult =
     "Quiz Completed!\n\n" +
     "Your Score: " +
@@ -126,7 +114,6 @@ function runQuiz() {
   alert(finalResult);
   console.log(finalResult);
 
-  // Ask the user if they want to play again
   let playAgain = confirm("Do you want to play the quiz again?");
   if (playAgain) {
     runQuiz();
@@ -136,5 +123,4 @@ function runQuiz() {
   }
 }
 
-// Start the quiz when the code is pasted and run in the console
 runQuiz();
